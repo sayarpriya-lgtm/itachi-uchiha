@@ -1,0 +1,1221 @@
+!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description"
+        content="Explore the story, abilities, philosophy and gallery of Itachi Uchiha in this cinematic fan-made tribute.">
+    <title>Itachi Uchiha | The Shadow of the Leaf</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="shortcut icon" href="image/anime.jpeg.jpeg" type="image/anime.jpeg.jpeg">
+
+    <style>
+        :root {
+            --red: #e50920;
+            --red-bright: #ff263f;
+            --dark: #080808;
+            --panel: #101010;
+            --white: #f5f5f5;
+            --muted: #aaa;
+            --line: rgba(255, 255, 255, .12);
+            --header-height: 76px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            background: var(--dark);
+            color: var(--white);
+            font-family: "Poppins", sans-serif;
+            overflow-x: hidden;
+        }
+
+        body.no-scroll {
+            overflow: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--red-bright);
+            outline-offset: 4px;
+        }
+
+        ::selection {
+            background: var(--red);
+            color: white;
+        }
+
+        /* Intro loader */
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: grid;
+            place-items: center;
+            background: #050505;
+            transition: opacity .6s ease, visibility .6s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-inner {
+            text-align: center;
+        }
+
+        .loader-mark {
+            color: var(--red);
+            font: 900 clamp(34px, 8vw, 64px) "Cinzel", serif;
+            letter-spacing: .12em;
+            text-shadow: 0 0 28px #e5092070;
+            animation: pulse 1.3s infinite alternate;
+        }
+
+        .loader-line {
+            width: 150px;
+            height: 2px;
+            margin: 18px auto 0;
+            background: #292929;
+            overflow: hidden;
+        }
+
+        .loader-line::after {
+            content: "";
+            display: block;
+            width: 45%;
+            height: 100%;
+            background: var(--red);
+            animation: load 1.1s ease-in-out infinite;
+        }
+
+        @keyframes load {
+            from {
+                transform: translateX(-110%);
+            }
+
+            to {
+                transform: translateX(330%);
+            }
+        }
+
+        @keyframes pulse {
+            to {
+                opacity: .55;
+                text-shadow: 0 0 42px #e50920;
+            }
+        }
+
+        /* Scroll progress */
+        #progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0;
+            background: linear-gradient(90deg, var(--red), #ff6575);
+            z-index: 2000;
+            box-shadow: 0 0 14px var(--red);
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 1000;
+            background: rgba(5, 5, 5, .78);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--line);
+            transition: background .3s, box-shadow .3s;
+        }
+
+        header.scrolled {
+            background: rgba(5, 5, 5, .96);
+            box-shadow: 0 8px 30px #0009;
+        }
+
+        nav {
+            max-width: 1250px;
+            min-height: var(--header-height);
+            margin: auto;
+            padding: 14px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            font: 900 23px "Cinzel", serif;
+            letter-spacing: .04em;
+            white-space: nowrap;
+        }
+
+        .logo span,
+        .accent {
+            color: var(--red);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            position: relative;
+            color: #ddd;
+            font-size: 12px;
+            letter-spacing: .12em;
+            transition: color .25s;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            transition: width .25s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .menu-btn {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #111;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Shared */
+        .container {
+            width: min(1120px, 84%);
+            margin-inline: auto;
+        }
+
+        section {
+            padding: 105px 0;
+            position: relative;
+        }
+
+        .eyebrow {
+            color: var(--red-bright);
+            letter-spacing: .34em;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 17px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font: 700 clamp(32px, 5vw, 54px)/1.15 "Cinzel", serif;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 650px;
+        }
+
+        .section-head {
+            margin-bottom: 45px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 28px;
+            padding: 13px 25px;
+            border: 1px solid var(--red);
+            border-radius: 30px;
+            color: white;
+            background: transparent;
+            letter-spacing: .08em;
+            font-size: 12px;
+            font-weight: 600;
+            transition: transform .3s, background .3s, box-shadow .3s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--red);
+            box-shadow: 0 0 25px #e5092070;
+            transform: translateY(-4px);
+        }
+
+        .btn-solid {
+            background: var(--red);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: calc(var(--header-height) + 65px) 8% 90px;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, #050505 4%, rgba(5, 5, 5, .92) 34%, rgba(5, 5, 5, .35) 72%, rgba(5, 5, 5, .1)),
+                linear-gradient(0deg, #080808 0%, transparent 32%),
+                url("image/itachi.jpeg.jpeg") center 25% / cover no-repeat;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 75% 45%, #e5092018, transparent 35%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 670px;
+        }
+
+        .hero h1 {
+            font: 900 clamp(48px, 8vw, 100px)/1.06 "Cinzel", serif;
+            margin-bottom: 22px;
+            text-shadow: 0 5px 35px #000;
+        }
+
+        .hero-copy {
+            max-width: 510px;
+            color: #d0d0d0;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-note {
+            position: absolute;
+            right: 7%;
+            bottom: 45px;
+            z-index: 2;
+            color: #ffffff80;
+            font-size: 10px;
+            letter-spacing: .3em;
+            writing-mode: vertical-rl;
+        }
+
+        .scroll-cue {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 48px;
+            color: #aaa;
+            font-size: 10px;
+            letter-spacing: .25em;
+        }
+
+        .scroll-cue span {
+            width: 42px;
+            height: 1px;
+            background: var(--red);
+        }
+
+        /* About */
+        .about {
+            background: #0d0d0d;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .about-img {
+            position: relative;
+        }
+
+        .about-img::before {
+            content: "";
+            position: absolute;
+            inset: 18px -18px -18px 18px;
+            border: 1px solid #e5092070;
+            border-radius: 9px;
+        }
+
+        .about-img img {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 8px;
+            border: 1px solid #e5092050;
+            box-shadow: 0 20px 60px #0008;
+        }
+
+        .about-text p {
+            color: #aaa;
+            line-height: 2;
+            font-size: 14px;
+            margin-top: 18px;
+        }
+
+        .details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .details span {
+            padding: 9px 13px;
+            color: #ddd;
+            font-size: 11px;
+            border: 1px solid #e5092055;
+            border-radius: 5px;
+            background: #e5092008;
+        }
+
+        /* Powers */
+        .powers {
+            background: #080808;
+        }
+
+        .power-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .power-card {
+            min-height: 205px;
+            padding: 29px 24px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #151515, #0d0d0d);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            transition: transform .35s, border-color .35s, box-shadow .35s;
+        }
+
+        .power-card::after {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            right: -55px;
+            bottom: -65px;
+            border-radius: 50%;
+            background: #e5092014;
+            filter: blur(5px);
+            transition: transform .4s;
+        }
+
+        .power-card:hover {
+            transform: translateY(-8px);
+            border-color: #e50920a0;
+            box-shadow: 0 15px 35px #e5092018;
+        }
+
+        .power-card:hover::after {
+            transform: scale(1.8);
+        }
+
+        .power-number {
+            color: #e5092070;
+            font: 700 12px "Cinzel", serif;
+            letter-spacing: .2em;
+        }
+
+        .power-card h3 {
+            color: var(--red-bright);
+            font: 700 19px "Cinzel", serif;
+            margin: 17px 0 10px;
+        }
+
+        .power-card p {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* Quote */
+        .quote {
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(#000c, #000e), url("image/anime.jpeg.jpeg") center/cover fixed;
+        }
+
+        .quote-inner {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .quote-mark {
+            color: #e5092080;
+            font: 900 90px Georgia, serif;
+            line-height: .8;
+        }
+
+        .quote blockquote {
+            font: 600 clamp(20px, 3.2vw, 31px)/1.7 "Cinzel", serif;
+        }
+
+        .quote-credit {
+            color: var(--red-bright);
+            font-size: 10px;
+            letter-spacing: .3em;
+            margin-top: 25px;
+        }
+
+        .quote-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Gallery */
+        .gallery {
+            background: #0b0b0b;
+        }
+
+        .gallery-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .gallery-count {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .gallery-card {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 8px;
+            border: 1px solid #ffffff20;
+            background: #151515;
+            cursor: zoom-in;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .7s, filter .5s;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.1);
+            filter: brightness(.65);
+        }
+
+        .gallery-card::after {
+            content: "VIEW IMAGE";
+            position: absolute;
+            left: 17px;
+            bottom: 17px;
+            color: white;
+            font: 600 10px "Poppins", sans-serif;
+            letter-spacing: .25em;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: .3s;
+        }
+
+        .gallery-card:hover::after {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-card[hidden] {
+            display: none;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 2500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 65px 20px 25px;
+            background: rgba(0, 0, 0, .94);
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: min(100%, 1050px);
+            max-height: 82vh;
+            object-fit: contain;
+            box-shadow: 0 0 45px #e5092030;
+        }
+
+        .lightbox-close,
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            border: 1px solid #ffffff30;
+            background: #111d;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            transition: .25s;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        .lightbox-close {
+            top: 20px;
+            right: 20px;
+        }
+
+        .lightbox-prev {
+            left: 20px;
+            top: 50%;
+        }
+
+        .lightbox-next {
+            right: 20px;
+            top: 50%;
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 18px;
+            color: #bbb;
+            font-size: 12px;
+        }
+
+        /* Footer and floating controls */
+        footer {
+            padding: 55px 20px 25px;
+            text-align: center;
+            background: #050505;
+            border-top: 1px solid #e5092040;
+        }
+
+        footer h2 {
+            color: var(--red);
+            font: 700 25px "Cinzel", serif;
+            margin: 22px 0 9px;
+        }
+
+        footer p {
+            color: #777;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .instagram-btn {
+            margin-top: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #ffffff12;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            max-width: 850px;
+        }
+
+        .back-top {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 900;
+            width: 45px;
+            height: 45px;
+            border: 1px solid #e5092070;
+            border-radius: 50%;
+            color: white;
+            background: #151515;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: .3s;
+        }
+
+        .back-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-top:hover {
+            background: var(--red);
+        }
+
+        @media (max-width: 850px) {
+            .nav-links {
+                gap: 16px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            .about-grid {
+                gap: 40px;
+            }
+
+            .power-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            :root {
+                --header-height: 68px;
+            }
+
+            nav {
+                min-height: var(--header-height);
+                padding: 12px 6%;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .menu-btn {
+                display: grid;
+                place-items: center;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                padding: 22px 20px 27px;
+                background: rgba(7, 7, 7, .98);
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                gap: 23px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .container {
+                width: 86%;
+            }
+
+            section {
+                padding: 78px 0;
+            }
+
+            .hero {
+                min-height: 92svh;
+                padding: 120px 7% 75px;
+                background:
+                    linear-gradient(90deg, #050505e8, #0505058a 70%, #05050545),
+                    linear-gradient(0deg, #080808, transparent 45%),
+                    url("image/itachi.jpeg.jpeg") 62% center/cover no-repeat;
+            }
+
+            .hero h1 {
+                font-size: clamp(43px, 13vw, 68px);
+            }
+
+            .hero-copy {
+                font-size: 13px;
+            }
+
+            .hero-note {
+                display: none;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 42px;
+            }
+
+            .about-img {
+                width: 88%;
+                margin: auto;
+            }
+
+            .about-img img {
+                height: 390px;
+            }
+
+            .power-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .power-card {
+                min-height: auto;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 11px;
+            }
+
+            .gallery-card {
+                height: 210px;
+            }
+
+            .quote {
+                background-attachment: scroll;
+            }
+
+            .lightbox-prev {
+                left: 8px;
+            }
+
+            .lightbox-next {
+                right: 8px;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-card {
+                height: 280px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loader" id="loader" aria-label="Loading website">
+        <div class="loader-inner">
+            <div class="loader-mark">ITACHI</div>
+            <div class="loader-line"></div>
+        </div>
+    </div>
+
+    <div id="progress" aria-hidden="true"></div>
+
+    <header id="siteHeader">
+        <nav aria-label="Main navigation">
+            <a href="#home" class="logo">ITACHI <span>UCHIHA</span></a>
+            <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="navLinks">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">HOME</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#powers">POWERS</a></li>
+                <li><a href="#quote">PHILOSOPHY</a></li>
+                <li><a href="#gallery">GALLERY</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content reveal">
+                <div class="eyebrow">The legend of the Hidden Leaf</div>
+                <h1>Itachi <span class="accent">Uchiha</span></h1>
+                <p class="hero-copy">
+                    A silent warrior. A brilliant mind. A heart carrying a story the world
+                    could never understand. Behind his calm eyes lived a powerful legacy.
+                </p>
+                <div class="hero-actions">
+                    <a href="#about" class="btn btn-solid">EXPLORE HIS STORY <span>→</span></a>
+                    <a href="#gallery" class="btn">VIEW GALLERY</a>
+                </div>
+                <div class="scroll-cue"><span></span> SCROLL TO DISCOVER</div>
+            </div>
+            <div class="hero-note">THE SHADOW OF THE LEAF</div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="container about-grid">
+                <div class="about-img reveal">
+                    <img src="image/itachi.jpeg.jpeg" alt="Itachi Uchiha portrait" loading="lazy">
+                </div>
+                <div class="about-text reveal">
+                    <div class="eyebrow">The man behind the legend</div>
+                    <h2 class="section-title">Who is <span class="accent">Itachi?</span></h2>
+                    <p>
+                        Itachi Uchiha is one of the most fascinating characters in Naruto.
+                        Known for his intelligence, exceptional skills and calm personality,
+                        he lived a life full of difficult choices and hidden truths.
+                    </p>
+                    <p>
+                        His story explores sacrifice, loyalty, family, peace and the heavy
+                        responsibility of protecting the people he loved.
+                    </p>
+                    <div class="details">
+                        <span>Clan: Uchiha</span><span>Village: Hidden Leaf</span>
+                        <span>Rank: Shinobi</span><span>Organization: Akatsuki</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="powers" id="powers">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="eyebrow">Beyond ordinary</div>
+                    <h2 class="section-title">His <span class="accent">Abilities</span></h2>
+                    <p class="section-subtitle">The skills, techniques and intelligence that made Itachi legendary.</p>
+                </div>
+                <div class="power-grid">
+                    <article class="power-card reveal"><span class="power-number">01 / EYES</span>
+                        <h3>Sharingan</h3>
+                        <p>A powerful Uchiha eye technique known for its remarkable abilities.</p>
+                    </article>
+                    <article class="power-card reveal"><span class="power-number">02 / EYES</span>
+                        <h3>Mangekyo Sharingan</h3>
+                        <p>An advanced form of Sharingan with extraordinary techniques.</p>
+                    </article>
+                    <article class="power-card reveal"><span class="power-number">03 / SKILL</span>
+                        <h3>Genjutsu</h3>
+                        <p>A master of illusion techniques, perception and mental strategy.</p>
+                    </article>
+                    <article class="power-card reveal"><span class="power-number">04 / TECHNIQUE</span>
+                        <h3>Amaterasu</h3>
+                        <p>A legendary black flame technique associated with his Mangekyo.</p>
+                    </article>
+                    <article class="power-card reveal"><span class="power-number">05 / DEFENSE</span>
+                        <h3>Susanoo</h3>
+                        <p>A powerful chakra avatar used by Mangekyo Sharingan users.</p>
+                    </article>
+                    <article class="power-card reveal"><span class="power-number">06 / MIND</span>
+                        <h3>Intelligence</h3>
+                        <p>Known for strategic thinking, observation and thoughtful decisions.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="quote" id="quote">
+            <div class="container quote-inner reveal">
+                <div class="eyebrow">The philosophy</div>
+                <div class="quote-mark" aria-hidden="true">“</div>
+                <blockquote id="quoteText">
+                    True strength is not always found in victory. Sometimes, it lives in the sacrifices nobody ever
+                    sees.
+                </blockquote>
+                <div class="quote-credit">THE LEGACY OF ITACHI UCHIHA</div>
+                <div class="quote-actions">
+                    <button class="btn" id="newQuoteBtn" type="button">NEW THOUGHT ↻</button>
+                    <button class="btn" id="copyQuoteBtn" type="button">COPY QUOTE</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery" id="gallery">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="eyebrow">Visual chronicles</div>
+                    <h2 class="section-title">The <span class="accent">Gallery</span></h2>
+                    <p class="section-subtitle">Select an image to open the cinematic gallery viewer.</p>
+                </div>
+                <div class="gallery-toolbar">
+                    <span class="gallery-count" id="galleryCount">9 artworks</span><span class="gallery-count">Click any
+                        image to view fullscreen</span>
+                </div>
+                <div class="gallery-grid" id="galleryGrid">
+                    <button class="gallery-card reveal" type="button" data-caption="Itachi — Portrait"><img
+                            src="image/photo.jpeg.jpeg" alt="Itachi portrait" loading="lazy"></button>
+                    <button class="gallery-card reveal" type="button" data-caption="Anime artwork"><img
+                            src="image/anime.jpeg.jpeg" alt="Anime artwork" loading="lazy"></button>
+                    <button class="gallery-card reveal" type="button" data-caption="Itachi Uchiha"><img
+                            src="image/itachi.jpeg.jpeg" alt="Itachi Uchiha" loading="lazy"></button>
+                    <button class="gallery-card reveal" type="button" data-caption="Uchiha clan"><img
+                            src="image/uchiha.jpeg.jpeg" alt="Uchiha clan artwork" loading="lazy"></button>
+                    <button class="gallery-card reveal" type="button" data-caption="Naruto artwork"><img
+                            src="image/naruto.jpeg.jpeg" alt="Naruto artwork" loading="lazy"></button>
+                    <button class="gallery-card reveal" type="button" data-caption="Gaara artwork"><img
+                            src="image/gara.jpeg.jpeg" alt="Gaara artwork" loading="lazy"></button>
+                    <button class="gallery-card reveal" type="button" data-caption="Hinata artwork"><img
+                            src="image/hinata.jpeg.jpeg" alt="Hinata artwork" loading="lazy"></button>
+                    <button class="gallery-card reveal" type="button" data-caption="Anime artwork"><img
+                            src="image/jio.jpeg.jpeg" alt="Anime artwork" loading="lazy"></button>
+                    <button class="gallery-card reveal" type="button" data-caption="Anime artwork"><img
+                            src="image/mk.jpeg.jpeg" alt="Anime artwork" loading="lazy"></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="https://www.instagram.com/hacker__x__hacked/" target="_blank" rel="noopener noreferrer"
+            class="btn instagram-btn">📸 FOLLOW ME ON INSTAGRAM ↗</a>
+        <h2>ITACHI UCHIHA</h2>
+        <p>The legend of the Hidden Leaf lives forever.</p>
+        <div class="footer-bottom">
+            <p>Fan-made tribute website | Created with HTML, CSS & JavaScript</p>
+            <p>Unofficial fan project. Naruto and its characters belong to their respective rights holders.</p>
+        </div>
+    </footer>
+
+    <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image viewer">×</button>
+        <button class="lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous image">‹</button>
+        <img id="lightboxImage" src="" alt="">
+        <button class="lightbox-next" id="lightboxNext" type="button" aria-label="Next image">›</button>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+
+    <script>
+        // Page loader
+        const loader = document.getElementById("loader");
+        window.addEventListener("load", () => {
+            setTimeout(() => loader.classList.add("hidden"), 350);
+        });
+
+        // Mobile navigation
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("open");
+            menuBtn.setAttribute("aria-expanded", String(isOpen));
+            menuBtn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+            menuBtn.textContent = isOpen ? "×" : "☰";
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.setAttribute("aria-label", "Open navigation menu");
+                menuBtn.textContent = "☰";
+            });
+        });
+
+        // Scroll progress, sticky header and back-to-top button
+        const progress = document.getElementById("progress");
+        const header = document.getElementById("siteHeader");
+        const backTop = document.getElementById("backTop");
+
+        function updateScrollUI() {
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+            progress.style.width = percent + "%";
+            header.classList.toggle("scrolled", window.scrollY > 30);
+            backTop.classList.toggle("visible", window.scrollY > 500);
+        }
+        window.addEventListener("scroll", updateScrollUI, { passive: true });
+        updateScrollUI();
+
+        backTop.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // Reveal animation, with reduced-motion fallback
+        const revealItems = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("show");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            revealItems.forEach(item => revealObserver.observe(item));
+        } else {
+            revealItems.forEach(item => item.classList.add("show"));
+        }
+
+        // Highlight the navigation link for the section currently in view
+        const sections = document.querySelectorAll("main section[id]");
+        const sectionObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.querySelectorAll("a").forEach(link => {
+                        link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+                    });
+                }
+            });
+        }, { rootMargin: "-35% 0px -55% 0px" });
+        sections.forEach(section => sectionObserver.observe(section));
+
+        // Rotate through original short fan-made thoughts
+        const thoughts = [
+            "True strength is not always found in victory. Sometimes, it lives in the sacrifices nobody ever sees.",
+            "A quiet mind can carry a story louder than words.",
+            "Understanding another person's path takes more than simply looking at them.",
+            "Even in darkness, a choice can be made with care."
+        ];
+        let thoughtIndex = 0;
+        const quoteText = document.getElementById("quoteText");
+        document.getElementById("newQuoteBtn").addEventListener("click", () => {
+            thoughtIndex = (thoughtIndex + 1) % thoughts.length;
+            quoteText.textContent = thoughts[thoughtIndex];
+        });
+        document.getElementById("copyQuoteBtn").addEventListener("click", async () => {
+            const button = document.getElementById("copyQuoteBtn");
+            try {
+                await navigator.clipboard.writeText(quoteText.textContent.trim());
+                button.textContent = "COPIED ✓";
+            } catch {
+                button.textContent = "COPY NOT AVAILABLE";
+            }
+            setTimeout(() => button.textContent = "COPY QUOTE", 1800);
+        });
+
+        // Click-to-open gallery lightbox with previous/next and keyboard controls
+        const galleryCards = Array.from(document.querySelectorAll(".gallery-card"));
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const lightboxCaption = document.getElementById("lightboxCaption");
+        let currentImageIndex = 0;
+
+        function showImage(index) {
+            currentImageIndex = (index + galleryCards.length) % galleryCards.length;
+            const card = galleryCards[currentImageIndex];
+            const image = card.querySelector("img");
+            lightboxImage.src = image.src;
+            lightboxImage.alt = image.alt;
+            lightboxCaption.textContent = card.dataset.caption || image.alt;
+        }
+        function openLightbox(index) {
+            showImage(index);
+            lightbox.classList.add("open");
+            document.body.classList.add("no-scroll");
+            document.getElementById("lightboxClose").focus();
+        }
+        function closeLightbox() {
+            lightbox.classList.remove("open");
+            document.body.classList.remove("no-scroll");
+        }
+
+        galleryCards.forEach((card, index) => card.addEventListener("click", () => openLightbox(index)));
+        document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+        document.getElementById("lightboxPrev").addEventListener("click", () => showImage(currentImageIndex - 1));
+        document.getElementById("lightboxNext").addEventListener("click", () => showImage(currentImageIndex + 1));
+
+        lightbox.addEventListener("click", event => {
+            if (event.target === lightbox) closeLightbox();
+        });
+        document.addEventListener("keydown", event => {
+            if (!lightbox.classList.contains("open")) return;
+            if (event.key === "Escape") closeLightbox();
+            if (event.key === "ArrowLeft") showImage(currentImageIndex - 1);
+            if (event.key === "ArrowRight") showImage(currentImageIndex + 1);
+        });
+    </script>
+</body>
+
+</html>
